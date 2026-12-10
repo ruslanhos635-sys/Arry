@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUBG Mobile — Получение UC</title>
+  <style>
+    body {
+      background: radial-gradient(circle, #2b2416 0%, #111111 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .box {
+      background: rgba(30, 30, 30, 0.9);
+      border: 2px solid #f2a900;
+      border-radius: 16px;
+      padding: 30px 20px;
+      width: 85%;
+      max-width: 340px;
+      box-shadow: 0 0 25px rgba(242, 169, 0, 0.3);
+    }
+    .uc-badge {
+      background: #f2a900;
+      color: #000;
+      font-weight: 900;
+      font-size: 28px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      display: inline-block;
+      margin: 15px 0;
+    }
+    input {
+      width: 85%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #555;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      background: #f2a900;
+      color: #000;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 92%;
+      margin-top: 10px;
+    }
+    #status {
+      margin-top: 15px;
+      color: #4caf50;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>PUBG MOBILE</h2>
+    <p>Начисление по QR-коду</p>
+    <div class="uc-badge">+ 360 UC</div>
+    <input type="text" id="playerId" placeholder="Введите ваш Player ID">
+    <button onclick="claimUC()">Забрать 360 UC</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    function claimUC() {
+      const id = document.getElementById('playerId').value.trim();
+      const status = document.getElementById('status');
+      if (!id) {
+        status.style.color = '#ff5252';
+        status.innerText = 'Введите корректный ID!';
+        return;
+      }
+      status.style.color = '#4caf50';
+      status.innerText = 'Успешно! 360 UC отправлены на ID: ' + id;
+    }
+  </script>
+</body>
+</html>
